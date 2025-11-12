@@ -1,0 +1,227 @@
+{% load static %}
+<html>
+<head>
+    <title>Missing Child App</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}"/>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            font-family: "Times New Roman", Times, serif;
+            font-size: 18px;
+        }
+        #wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        #header {
+            background-color: #1565c0;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        #logo font {
+            font-size: 24px;
+        }
+        #menu a {
+            font-size: 20px;
+            padding: 10px 20px;
+        }
+        form {
+            max-width: 1000px;
+            padding: 50px;
+        }
+        table {
+            width: 100%;
+        }
+        td {
+            padding: 20px;
+            font-size: 18px;
+        }
+        input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+        }
+        input[type="submit"] {
+            padding: 15px 40px;
+            font-size: 20px;
+        }
+        h2 {
+            font-size: 28px;
+            margin-bottom: 35px;
+        }
+        #menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        #menu li {
+            display: inline-block;
+            margin: 0 15px;
+            font-family: "Times New Roman", Times, serif;
+        }
+        #menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        #menu a:hover {
+            background-color: #2196f3;
+            transform: translateY(-2px);
+        }
+        .hbg img {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            width: 100%;
+            height: auto;
+        }
+        form {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        table {
+            width: 100%;
+        }
+        td {
+            padding: 15px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 16px;
+        }
+        input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bbdefb;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: "Times New Roman", Times, serif;
+            transition: border-color 0.3s ease;
+        }
+        input[type="text"]:focus, input[type="file"]:focus {
+            border-color: #1976d2;
+            outline: none;
+            box-shadow: 0 0 5px rgba(25, 118, 210, 0.3);
+        }
+        input[type="submit"] {
+            background-color: #1565c0;
+            color: white;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            font-family: "Times New Roman", Times, serif;
+            transition: all 0.3s ease;
+        }
+        input[type="submit"]:hover {
+            background-color: #1976d2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .status-message {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            color: #1565c0;
+            background-color: #e3f2fd;
+            border: 1px solid #bbdefb;
+            text-align: center;
+            font-family: "Times New Roman", Times, serif;
+        }
+        h2 {
+            color: #1565c0;
+            text-align: center;
+            font-family: "Times New Roman", Times, serif;
+            margin-bottom: 30px;
+        }
+    </style>
+<script language="javascript">
+	function validate(formObj)
+	{
+	if(formObj.t1.value.length==0)
+	{
+	alert("Please enter person name");
+	formObj.t1.focus();
+	return false;
+	}
+	if(formObj.t2.value.length==0)
+	{
+	alert("Please enter child name");
+	formObj.t2.focus();
+	return false;
+	}
+	if(formObj.t3.value.length==0)
+	{
+	alert("Please enter contact no");
+	formObj.t3.focus();
+	return false;
+	}
+	if(formObj.t4.value.length==0)
+	{
+	alert("Please enter location");
+	formObj.t4.focus();
+	return false;
+	}
+	if(formObj.t5.value.length==0)
+	{
+	alert("Please upload photo");
+	formObj.t5.focus();
+	return false;
+	}
+	formObj.actionUpdateData.value="update";
+	return true;
+	}
+	</script>
+</head>
+<body>
+<div id="wrapper">
+	<div id="header">
+		<div id="logo">
+			<center><font size="4" color="white">Missing Child Identification System using Deep Learning and Multiclass SVM</font></center>
+		</div>
+	</div>
+	<div id="menu">
+		<ul><center>
+	  <li><a href="{% url 'index' %}">Home</a></li>
+      <li><a href="{% url 'Login' %}">Official Login</a></li>
+      <li><a href="{% url 'Upload' %}">Public Upload</a></li>
+			
+		</center></ul>
+        </div>
+        <div class="hbg"><img src="{% static 'images/upload1.jpg' %}" width="980" height="286" alt="" /></div>
+      				<center>
+<form name="f1" method="post" action="{% url 'UploadAction' %}" enctype="multipart/form-data" onsubmit="return validate(this);">
+{% csrf_token %}
+<br/>
+   <h2><b>Public Missing Child Upload Screen</b></h2>
+   
+	<font size="" color="red"><center>{{ data }}</center></font>
+						
+						<table align="center" width="40" >
+			 <tr><td><b>Person&nbsp;Name</b></td><td><input type="text" name="t1" style="font-family: Comic Sans MS" size="20"/></td></tr>
+
+			 <tr><td><b>Child&nbsp;Name</b></td><td><input type="text" name="t2" style="font-family: Comic Sans MS" size="20"/></td></tr>
+         
+		  <tr><td><b>Contact&nbsp;No</b></td><td><input type="text" name="t3" style="font-family: Comic Sans MS" size="15"/></td></tr>
+
+		  <tr><td><b>Found&nbsp;Location</b></td><td><input type="text" name="t4" style="font-family: Comic Sans MS" size="60"/></td></tr>
+
+		   <tr><td><b>Upload&nbsp;Photo</b></td><td><input type="file" name="t5" style="font-family: Comic Sans MS" size="30"/></td></tr>
+			<tr><td></td><td><input type="submit" value="Submit"></td>
+			</table>
+				</div>	
+					
+				</div>
+				
+					
+	</body>
+</html>

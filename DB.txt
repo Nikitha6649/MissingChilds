@@ -1,0 +1,9 @@
+ CREATE TABLE `missing` (
+  `person_name` varchar(60) DEFAULT NULL,
+  `child_name` varchar(60) DEFAULT NULL,
+  `contact_no` varchar(20) DEFAULT NULL,
+  `location` varchar(120) DEFAULT NULL,
+  `image` varchar(60) DEFAULT NULL,
+  `upload_date` varchar(30) DEFAULT NULL,
+  `status` varchar(100) DEFAULT NULL,
+  `similarity_score` float DEFAULT NULL
